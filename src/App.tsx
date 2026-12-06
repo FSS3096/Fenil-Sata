@@ -10,13 +10,16 @@ import { SkillsSection } from "./sections/SkillsSection";
 import { WinsSection } from "./sections/WinsSection";
 import { ScrollProgress } from "./components/ScrollProgress";
 import { useLenis } from "./hooks/useLenis";
+import { useLens } from "./lens/lensContext";
 import { useScrollAnimations } from "./hooks/useScrollAnimations";
 
 export default function App() {
   const appRef = useRef<HTMLDivElement>(null);
+  const { lens } = useLens();
 
   useLenis();
-  useScrollAnimations(appRef);
+  // rebuilt when the lens changes, because the order of cards and chips changes with it
+  useScrollAnimations(appRef, lens.id);
 
   return (
     <div ref={appRef} className="app-shell">

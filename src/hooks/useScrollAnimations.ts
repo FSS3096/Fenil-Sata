@@ -24,7 +24,7 @@ gsap.registerPlugin(ScrollTrigger);
  *   data-stack                  children are sticky cards; each recedes as the next one arrives
  *   data-depth="n"              parallax in percent (desktop only)
  */
-export function useScrollAnimations(scope: RefObject<HTMLElement>) {
+export function useScrollAnimations(scope: RefObject<HTMLElement>, refreshKey?: string) {
   useEffect(() => {
     if (!scope.current) {
       return;
@@ -301,5 +301,5 @@ export function useScrollAnimations(scope: RefObject<HTMLElement>) {
       window.removeEventListener("load", refresh);
       context.revert();
     };
-  }, [scope]);
+  }, [scope, refreshKey]);
 }

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { proofMetrics } from "../data/portfolio";
+import { useLens } from "../lens/lensContext";
 import { revealUp, revealViewport, staggerContainer } from "../lib/motion";
 
 // "600+" -> count up to 600 and keep the "+"; values like "Top 5" stay as written.
@@ -9,6 +9,8 @@ function countAttrs(value: string) {
 }
 
 export function ProofSection() {
+  const { lens } = useLens();
+
   return (
     <section className="section proof-section" id="proof">
       <motion.div
@@ -18,8 +20,8 @@ export function ProofSection() {
         whileInView="visible"
         viewport={revealViewport}
       >
-        {proofMetrics.map((metric) => (
-          <motion.article className="proof-card" variants={revealUp} key={metric.value}>
+        {lens.metrics.map((metric) => (
+          <motion.article className="proof-card" variants={revealUp} key={`${lens.id}-${metric.label}`}>
             <p {...countAttrs(metric.value)}>{metric.value}</p>
             <span>{metric.label}</span>
             <i className="proof-line" data-line aria-hidden="true" />

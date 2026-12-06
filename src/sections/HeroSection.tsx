@@ -2,11 +2,14 @@ import { useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, Github, Linkedin, Mail, MousePointer2 } from "lucide-react";
 import { HeroCharacter } from "../components/HeroCharacter";
+import { LensSwitch } from "../components/LensSwitch";
 import { MagneticButton } from "../components/MagneticButton";
-import { links, proofMetrics } from "../data/portfolio";
+import { links } from "../data/portfolio";
+import { useLens } from "../lens/lensContext";
 
 export function HeroSection() {
   const trackRef = useRef<HTMLElement>(null);
+  const { lens } = useLens();
 
   return (
     <section className="hero-section" id="top" ref={trackRef}>
@@ -32,18 +35,16 @@ export function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className="hero-role">Product thinker | Builder | NST '29</p>
+              <LensSwitch />
+              <p className="hero-role">{lens.role}</p>
               <h1>
                 Fenil Sata builds things that matter.
               </h1>
-              <p className="hero-lede">
-                Second-year CS student. Live products reaching 600+ users. National and International competition
-                podiums. One weekly series on why companies die.
-              </p>
+              <p className="hero-lede">{lens.lede}</p>
               <div className="hero-reveal">
                 <div className="hero-actions">
                   <MagneticButton href="#work">View work</MagneticButton>
-                  <MagneticButton href={links.resume} target="_blank" variant="ghost">
+                  <MagneticButton href={lens.resume} target="_blank" variant="ghost">
                     Resume
                   </MagneticButton>
                   <MagneticButton href="#autopsy" variant="ghost">
@@ -67,8 +68,8 @@ export function HeroSection() {
 
           <aside className="hero-points" aria-label="Proof points">
             <ul>
-              {proofMetrics.map((metric, index) => (
-                <li key={metric.value} style={{ "--i": index } as React.CSSProperties}>
+              {lens.metrics.map((metric, index) => (
+                <li key={metric.label} style={{ "--i": index } as React.CSSProperties}>
                   <strong>{metric.value}</strong>
                   <span>{metric.label}</span>
                 </li>

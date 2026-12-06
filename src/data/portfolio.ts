@@ -4,6 +4,8 @@ import autopsyInfographic from "../assets/autopsy/autopsy-teardown-infographic.w
 import startupInfoImg from "../assets/projects/startup-info.png";
 import minimalistImg from "../assets/projects/minimalist-breakdown.webp";
 import productGuysImg from "../assets/projects/product-guys.webp";
+import placeproofImg from "../assets/projects/placeproof.webp";
+import outreachImg from "../assets/projects/creator-outreach.webp";
 
 export type ImageSet = {
   avif?: string;
@@ -28,7 +30,7 @@ export const portraits = {
 export const links = {
   email: "fenilsata@gmail.com",
   phone: "+91 91573 83155",
-  resume: "/Fenil_Sata.pdf",
+  resume: "/resumes/Fenil_Sata_Product_Resume.pdf",
   linkedin: "https://linkedin.com/in/fenil-sata",
   autopsy:
     "https://www.linkedin.com/posts/fenil-sata_theautopsy-productmanagement-arthakram-share-7452239838319239168-A-2a/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFuGLQ4BY9jKQdJbtxu3WjIkjjJQ3_mN9u8",
@@ -36,6 +38,9 @@ export const links = {
   portfolio: "https://fenil-sata.vercel.app",
   startupInfo: "https://startup-info-gamma.vercel.app",
   productGuys: "https://productguys.arthakram.in/",
+  // Add the live URLs here when you have them; a card shows its button only when one is set.
+  placeproof: "",
+  creatorOutreach: "",
   minimalist:
     "https://www.notion.so/Minimalist-Company-Breakdown-33bdb2f40e6b800f84a8d213edbec498",
   ucoResearch:
@@ -169,8 +174,35 @@ export const skills = [
   { label: "SQL", group: "Tech", strength: 0.8 },
   { label: "Node.js", group: "Tech", strength: 0.78 },
   { label: "Express.js", group: "Tech", strength: 0.75 },
+  { label: "Next.js", group: "Tech", strength: 0.84 },
+  { label: "PostgreSQL", group: "Tech", strength: 0.8 },
+  { label: "Prisma", group: "Tech", strength: 0.78 },
   { label: "Supabase", group: "Tech", strength: 0.78 },
   { label: "Tailwind CSS", group: "Tech", strength: 0.88 },
+
+  // Added from the resume variants
+  { label: "MVP Scoping", group: "Product", strength: 0.88 },
+  { label: "Prioritization", group: "Product", strength: 0.88 },
+  { label: "Product Teardowns", group: "Product", strength: 0.92 },
+  { label: "Competitive Analysis", group: "Product", strength: 0.86 },
+  { label: "Pricing Analysis", group: "Product", strength: 0.82 },
+
+  // AI & Automation
+  { label: "AI & ML", group: "AI & Automation", strength: 0.84 },
+  { label: "Workflow Automation", group: "AI & Automation", strength: 0.88 },
+  { label: "n8n", group: "AI & Automation", strength: 0.88 },
+  { label: "Gemini", group: "AI & Automation", strength: 0.8 },
+  { label: "Firecrawl", group: "AI & Automation", strength: 0.76 },
+
+  // Growth
+  { label: "Lifecycle Messaging", group: "Growth", strength: 0.86 },
+  { label: "Content Marketing", group: "Growth", strength: 0.84 },
+  { label: "WhatsApp & Email", group: "Growth", strength: 0.84 },
+
+  // Operations
+  { label: "Program Management", group: "Operations", strength: 0.9 },
+  { label: "Cross-functional Execution", group: "Operations", strength: 0.9 },
+  { label: "Stakeholder Management", group: "Operations", strength: 0.9 },
 
   // Soft Skills
   { label: "Stakeholder Communication", group: "Soft Skills", strength: 0.92 },
@@ -181,6 +213,7 @@ export const skills = [
 
 export const projects = [
   {
+    id: "startup-info",
     title: "Startup-Info",
     eyebrow: "Startup schemes discovery platform",
     year: "2026",
@@ -194,6 +227,7 @@ export const projects = [
     image: startupInfoImg
   },
   {
+    id: "product-guys",
     title: "The Product Guys",
     eyebrow: "Daily PM learning & interactive teardowns",
     year: "2026 – Present",
@@ -207,6 +241,7 @@ export const projects = [
     image: productGuysImg
   },
   {
+    id: "minimalist",
     title: "Company Breakdown — Minimalist",
     eyebrow: "D2C skincare strategy research",
     year: "Feb 2026",
@@ -219,6 +254,34 @@ export const projects = [
     repoUrl: "",
     // First page of the breakdown report
     image: minimalistImg
+  },
+  {
+    id: "placeproof",
+    title: "Placeproof",
+    eyebrow: "NIRF/NAAC placement platform",
+    year: "2026",
+    description:
+      "A B2B2C SaaS that keeps a college's placement records with the offer letter behind every number, then fills in its NIRF and NAAC tables from them. I wrote the PRD, scoped the MVP to the placement-cell reporting core, then built and launched all three portals.",
+    impact: "College data isolated by row-level security, 248 automated tests, and DPDP Act 2023 consent before a student profile reaches a recruiter.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "DPDP Act"],
+    actionLabel: "Live platform",
+    liveUrl: links.placeproof,
+    repoUrl: "",
+    image: placeproofImg
+  },
+  {
+    id: "creator-outreach",
+    title: "Creator Ad Outreach Engine",
+    eyebrow: "AI outreach automation",
+    year: "2026",
+    description:
+      "A 13-node n8n workflow. A form takes a brand URL and a pitch goal, Firecrawl scrapes the page, and Gemini, grounded only in that page's text, writes a brand profile, five evidence-backed creator ad angles and a pitch under 120 words.",
+    impact: "Weak evidence stops the run. Strong pitches become Gmail drafts for human approval, so nothing sends automatically.",
+    tags: ["n8n", "Gemini", "Firecrawl", "Gmail", "Human-in-the-loop"],
+    actionLabel: "Try the generator",
+    liveUrl: links.creatorOutreach,
+    repoUrl: "",
+    image: outreachImg
   },
 ];
 

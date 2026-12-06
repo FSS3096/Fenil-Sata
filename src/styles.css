@@ -195,6 +195,58 @@ h2 {
   font-weight: 600;
 }
 
+/* Role lens: reorders the portfolio for the job being hired for */
+.lens-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 18px;
+}
+
+.lens-label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.lens-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lens-chip {
+  padding: 6px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.lens-chip:hover {
+  background: var(--paper-2);
+  transform: translateY(-1px);
+}
+
+.lens-chip[aria-pressed="true"] {
+  background: var(--mark);
+}
+
+.lens-chip:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
 .hero-copy h1 {
   font-size: clamp(46px, 5.6vw, 82px);
 }
@@ -1032,6 +1084,9 @@ h2 {
 .project-image-container img {
   width: 100%;
   height: auto;
+  max-height: 420px;
+  object-fit: cover;
+  object-position: top;
   border: 1.5px solid var(--ink);
 }
 
