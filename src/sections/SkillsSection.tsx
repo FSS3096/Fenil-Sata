@@ -1,20 +1,44 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import { GlassPanel } from "../components/GlassPanel";
 import { SectionHeader } from "../components/SectionHeader";
-import { skills } from "../data/portfolio";
+import { skills as skillStrengths } from "../data/portfolio";
 import { useLens } from "../lens/lensContext";
-import { orderBy } from "../lens/lenses";
 
-const allGroups = Array.from(new Set(skills.map((skill) => skill.group)));
 const SkillGalaxyScene = lazy(() =>
   import("../scenes/SkillGalaxyScene").then((module) => ({
     default: module.SkillGalaxyScene
   }))
 );
 
+const GALAXY_MAX = 30;
+const strengthOf = new Map(skillStrengths.map((skill) => [skill.label.toLowerCase(), skill.strength]));
+
 export function SkillsSection() {
   const { lens } = useLens();
-  const groups = orderBy(allGroups, lens.skillGroupOrder, (group) => group);
+
+  // The galaxy takes a few skills from each group in turn, so every group stays represented and it never crowds.
+  const galaxySkills = useMemo(() => {
+    const picked: { label: string; group: string; strength: number }[] = [];
+    const seen = new Set<string>();
+
+    for (let round = 0; picked.length < GALAXY_MAX; round++) {
+      let added = false;
+
+      for (const { group, items } of lens.skills) {
+        const label = items[round];
+
+        if (label && !seen.has(label) && picked.length < GALAXY_MAX) {
+          seen.add(label);
+          picked.push({ label, group, strength: strengthOf.get(label.toLowerCase()) ?? 0.82 });
+          added = true;
+        }
+      }
+
+      if (!added && round > 40) break;
+    }
+
+    return picked;
+  }, [lens]);
 
   return (
     <section className="section skills-section" id="skills">
@@ -27,15 +51,13 @@ export function SkillsSection() {
 
       <div className="skills-layout">
         <GlassPanel className="skills-copy">
-          {groups.map((group) => (
-            <div key={group}>
+          {lens.skills.map(({ group, items }) => (
+            <div key={`${lens.id}-${group}`}>
               <h3>{group}</h3>
               <div className="skill-chip-row" data-stagger="pop">
-                {skills
-                  .filter((skill) => skill.group === group)
-                  .map((skill) => (
-                    <span key={skill.label}>{skill.label}</span>
-                  ))}
+                {items.map((label) => (
+                  <span key={label}>{label}</span>
+                ))}
               </div>
             </div>
           ))}
@@ -43,7 +65,7 @@ export function SkillsSection() {
 
         <div className="skills-visual">
           <Suspense fallback={<div className="skill-galaxy skill-galaxy-fallback" />}>
-            <SkillGalaxyScene />
+            <SkillGalaxyScene skills={galaxySkills} />
           </Suspense>
         </div>
       </div>

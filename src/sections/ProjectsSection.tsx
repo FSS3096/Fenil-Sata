@@ -3,11 +3,11 @@ import { MagneticButton } from "../components/MagneticButton";
 import { SectionHeader } from "../components/SectionHeader";
 import { projects } from "../data/portfolio";
 import { useLens } from "../lens/lensContext";
-import { orderBy } from "../lens/lenses";
+import { pickInOrder } from "../lens/lenses";
 
 export function ProjectsSection() {
   const { lens } = useLens();
-  const ordered = orderBy(projects, lens.projectOrder, (project) => project.id);
+  const ordered = pickInOrder(projects, lens.projects, (project) => project.id);
 
   return (
     <section className="section projects-section" id="work">

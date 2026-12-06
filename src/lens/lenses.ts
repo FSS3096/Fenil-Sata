@@ -6,6 +6,8 @@ export type LensId = "product" | "ai" | "growth" | "founders";
 
 export type LensMetric = { value: string; label: string };
 
+export type SkillGroup = { group: string; items: string[] };
+
 export type Lens = {
   id: LensId;
   /** Short name on the switcher. */
@@ -15,15 +17,18 @@ export type Lens = {
   lede: string;
   /** Matching resume PDF. */
   resume: string;
-  /** Project ids, first to last. Anything left out follows in its default order. */
-  projectOrder: string[];
-  /** Skill groups, first to last. Anything left out follows in its default order. */
-  skillGroupOrder: string[];
+  /** Only the projects relevant to this role, first to last. Anything left out is not shown. */
+  projects: string[];
+  /** Only the skills relevant to this role, grouped the way that role's resume groups them. */
+  skills: SkillGroup[];
   /** Four proof points for the hero and the proof wall. */
   metrics: LensMetric[];
 };
 
 export const DEFAULT_LENS: LensId = "product";
+
+const TOOLS_FULL = ["Figma", "Notion", "Google Analytics", "n8n", "SQL", "Canva", "Git / GitHub", "Vercel"];
+const TECH = ["TypeScript", "JavaScript", "Python", "Next.js", "Node.js", "Express.js", "PostgreSQL", "Prisma", "Supabase", "Tailwind CSS"];
 
 export const lenses: Record<LensId, Lens> = {
   product: {
@@ -32,8 +37,15 @@ export const lenses: Record<LensId, Lens> = {
     role: "Product thinker | Builder | NST '29",
     lede: "Second-year CS student. Live products reaching 600+ users. National and International competition podiums. One weekly series on why companies die.",
     resume: "/resumes/Fenil_Sata_Product_Resume.pdf",
-    projectOrder: ["placeproof", "product-guys", "startup-info", "creator-outreach", "minimalist"],
-    skillGroupOrder: ["Product", "Tech", "Tools", "AI & Automation", "Growth", "Soft Skills"],
+    projects: ["placeproof", "product-guys", "startup-info", "creator-outreach", "minimalist"],
+    skills: [
+      {
+        group: "Product",
+        items: ["PRD Writing", "MVP Scoping", "User Research", "Prioritization", "Product Teardowns", "Roadmapping", "KPI Tracking", "A/B Testing", "GTM", "OKRs", "Agile / Scrum"]
+      },
+      { group: "Tools", items: TOOLS_FULL },
+      { group: "Tech", items: TECH }
+    ],
     metrics: [
       { value: "600+", label: "Learners reached & platform visitors" },
       { value: "30+", label: "E-Cell founders use Startup-Info" },
@@ -47,8 +59,16 @@ export const lenses: Record<LensId, Lens> = {
     role: "AI product builder | Automation | NST '29",
     lede: "AI & ML student who ships. A 13-node n8n workflow writes creator ad pitches from a brand's own page, and a human approves every send.",
     resume: "/resumes/Fenil_Sata_AI_Product_Resume.pdf",
-    projectOrder: ["creator-outreach", "placeproof", "startup-info", "product-guys", "minimalist"],
-    skillGroupOrder: ["AI & Automation", "Tech", "Tools", "Product", "Soft Skills", "Growth"],
+    projects: ["creator-outreach", "placeproof", "startup-info", "product-guys"],
+    skills: [
+      { group: "AI & Automation", items: ["AI & ML", "Workflow Automation", "Python", "SQL"] },
+      {
+        group: "Product",
+        items: ["PRD Writing", "MVP Scoping", "User Research", "Prioritization", "Product Teardowns", "Roadmapping", "KPI Tracking", "A/B Testing", "GTM", "OKRs", "Agile / Scrum"]
+      },
+      { group: "Tools", items: ["n8n", "Git / GitHub", "Vercel", "Figma", "Notion", "Google Analytics", "Canva"] },
+      { group: "Tech", items: ["Python", "TypeScript", "JavaScript", "Next.js", "Node.js", "Express.js", "PostgreSQL", "Prisma", "Supabase", "Tailwind CSS"] }
+    ],
     metrics: [
       { value: "13", label: "node n8n workflow, a human approves every send" },
       { value: "248", label: "automated tests behind Placeproof" },
@@ -62,8 +82,16 @@ export const lenses: Record<LensId, Lens> = {
     role: "Growth & lifecycle | Builder | NST '29",
     lede: "Ran Semester Zero as an engagement programme for 600+ learners, owns WhatsApp and email lifecycle messaging, and runs a weekly teardown series.",
     resume: "/resumes/Fenil_Sata_Growth_Resume.pdf",
-    projectOrder: ["product-guys", "creator-outreach", "placeproof", "startup-info", "minimalist"],
-    skillGroupOrder: ["Growth", "Product", "Tools", "AI & Automation", "Tech", "Soft Skills"],
+    projects: ["product-guys", "creator-outreach", "placeproof", "startup-info", "minimalist"],
+    skills: [
+      {
+        group: "Growth",
+        items: ["GTM", "A/B Testing", "KPI Tracking", "Lifecycle Messaging", "Content Marketing", "User Research", "Workflow Automation"]
+      },
+      { group: "Product", items: ["PRD Writing", "MVP Scoping", "Prioritization", "Product Teardowns", "Roadmapping", "OKRs"] },
+      { group: "Tools", items: ["Google Analytics", "SQL", "n8n", "Figma", "Notion", "Canva", "Git / GitHub", "Vercel"] },
+      { group: "Tech", items: TECH }
+    ],
     metrics: [
       { value: "600+", label: "visitors to The Product Guys" },
       { value: "30+", label: "E-Cell members adopted Startup-Info" },
@@ -77,8 +105,16 @@ export const lenses: Record<LensId, Lens> = {
     role: "Founder's office | Operator | NST '29",
     lede: "Chief of Staff of a 50+ member E-Cell. Owned Semester Zero end to end for 600+ incoming learners and built a three-portal SaaS.",
     resume: "/resumes/Fenil_Sata_Founders_Office_Resume.pdf",
-    projectOrder: ["placeproof", "product-guys", "startup-info", "creator-outreach", "minimalist"],
-    skillGroupOrder: ["Soft Skills", "Product", "Tools", "AI & Automation", "Growth", "Tech"],
+    projects: ["placeproof", "product-guys", "startup-info", "creator-outreach", "minimalist"],
+    skills: [
+      {
+        group: "Operations & Strategy",
+        items: ["Program Management", "Stakeholder Management", "Cross-functional Execution", "KPI Tracking", "Competitive Analysis", "Pricing Analysis", "GTM", "Agile / Scrum"]
+      },
+      { group: "Product", items: ["PRD Writing", "MVP Scoping", "User Research", "Prioritization", "Roadmapping", "A/B Testing", "OKRs"] },
+      { group: "Tools", items: ["Notion", "Google Analytics", "SQL", "n8n", "Figma", "Canva", "Git / GitHub", "Vercel"] },
+      { group: "Tech", items: TECH }
+    ],
     metrics: [
       { value: "50+", label: "member E-Cell, Core Committee" },
       { value: "600+", label: "incoming learners, Semester Zero owned end to end" },
@@ -111,16 +147,7 @@ export function lensFromSearch(search: string): LensId {
   return aliases[raw] ?? DEFAULT_LENS;
 }
 
-/** Sorts items by a lens order, keeping anything unlisted after, in its original order. */
-export function orderBy<T>(items: T[], order: string[], key: (item: T) => string): T[] {
-  const rank = (item: T) => {
-    const index = order.indexOf(key(item));
-
-    return index === -1 ? order.length : index;
-  };
-
-  return items
-    .map((item, position) => ({ item, position }))
-    .sort((a, b) => rank(a.item) - rank(b.item) || a.position - b.position)
-    .map(({ item }) => item);
+/** Picks the listed items, in the listed order, and drops anything not listed. */
+export function pickInOrder<T>(items: T[], ids: string[], key: (item: T) => string): T[] {
+  return ids.flatMap((id) => items.filter((item) => key(item) === id));
 }
