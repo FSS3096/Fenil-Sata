@@ -19,6 +19,7 @@ export function HeroSection() {
             <a href="#top" className="nav-brand" aria-label="Fenil Sata home">
               FS
             </a>
+            <LensSwitch />
             <div className="nav-links">
               <a href="#work">Work</a>
               <a href="#skills">Skills</a>
@@ -35,7 +36,6 @@ export function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             >
-              <LensSwitch />
               <p className="hero-role">{lens.role}</p>
               <h1>
                 Fenil Sata builds things that matter.
@@ -62,6 +62,10 @@ export function HeroSection() {
                     <Mail size={18} />
                   </a>
                 </div>
+                <p className="hero-hint" aria-hidden="true">
+                  <MousePointer2 size={14} />
+                  Move your cursor. He is watching.
+                </p>
               </div>
             </motion.div>
           </div>
@@ -76,11 +80,6 @@ export function HeroSection() {
               ))}
             </ul>
           </aside>
-
-          <p className="hero-hint" aria-hidden="true">
-            <MousePointer2 size={14} />
-            Move your cursor. He is watching.
-          </p>
 
           <a className="scroll-cue" href="#proof" aria-label="Scroll to proof wall">
             <ArrowDown size={18} />

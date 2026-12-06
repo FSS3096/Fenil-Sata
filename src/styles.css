@@ -185,7 +185,7 @@ h2 {
 .hero-copy {
   position: relative;
   z-index: 3;
-  max-width: 38%;
+  max-width: 40%;
 }
 
 .hero-role {
@@ -195,20 +195,23 @@ h2 {
   font-weight: 600;
 }
 
-/* Role lens: reorders the portfolio for the job being hired for */
+/* Role lens: reorders the portfolio for the job being hired for. Lives in the nav row. */
 .lens-switch {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  margin-bottom: 18px;
 }
 
 .lens-label {
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   opacity: 0.7;
+}
+
+.lens-label-short {
+  display: none;
 }
 
 .lens-options {
@@ -218,15 +221,16 @@ h2 {
 }
 
 .lens-chip {
-  padding: 6px 12px;
+  padding: 5px 11px;
   border: 1.5px solid var(--ink);
   border-radius: 2px;
   background: transparent;
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background 180ms ease,
@@ -500,10 +504,8 @@ h2 {
 }
 
 .hero-hint {
-  position: absolute;
-  left: 0;
-  bottom: 24px;
-  z-index: 3;
+  /* in the flow under the social icons, so a taller copy block can never overlap it */
+  margin: 14px 0 0;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -992,13 +994,18 @@ h2 {
   font-weight: 800;
 }
 
+.skills-visual {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+}
+
 .skill-galaxy {
-  height: 100%;
-  min-height: 520px;
+  height: clamp(460px, 74vh, 640px);
 }
 
 .skill-galaxy-fallback {
-  min-height: 520px;
+  min-height: 460px;
 }
 
 /* ---------- Projects: cards stack as you scroll ---------- */
@@ -1646,4 +1653,52 @@ h2 {
 .skill-galaxy canvas,
 .arthakram-scene canvas {
   touch-action: pan-y;
+}
+
+/* Role lens in the nav, and the sticky skills galaxy, across screen sizes */
+@media (max-width: 1180px) {
+  .lens-label-long {
+    display: none;
+  }
+
+  .lens-label-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 1024px) {
+  .skills-visual {
+    position: static;
+  }
+
+  .skill-galaxy {
+    height: 480px;
+  }
+}
+
+@media (max-width: 760px) {
+  .top-nav {
+    height: auto;
+    min-height: 74px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 12px 0 6px;
+  }
+
+  .top-nav .lens-switch {
+    order: 3;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .lens-options {
+    gap: 5px;
+  }
+
+  .lens-chip {
+    padding: 5px 9px;
+    font-size: 12.5px;
+  }
 }
