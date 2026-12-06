@@ -38,9 +38,10 @@ export const links = {
   portfolio: "https://fenil-sata.vercel.app",
   startupInfo: "https://startup-info-gamma.vercel.app",
   productGuys: "https://productguys.arthakram.in/",
-  // Add the live URLs here when you have them; a card shows its button only when one is set.
-  placeproof: "",
-  creatorOutreach: "",
+  placeproof: "https://placeproof-app.vercel.app/",
+  // n8n "test" form URL. It only answers while the workflow is listening in the editor;
+  // swap to the production /form/ URL once the workflow is activated.
+  creatorOutreach: "https://fen-hh.app.n8n.cloud/form-test/creator-pitch",
   minimalist:
     "https://www.notion.so/Minimalist-Company-Breakdown-33bdb2f40e6b800f84a8d213edbec498",
   ucoResearch:
