@@ -6,10 +6,10 @@ export function LensSwitch() {
   const { lens, setLens } = useLens();
 
   return (
-    <div className="lens-switch" role="group" aria-label="Order this portfolio for a role">
+    <div className="lens-switch" role="group" aria-label="Show the skills and projects relevant to a role">
       <span className="lens-label">
-        <span className="lens-label-long">Same work, ordered for</span>
-        <span className="lens-label-short">Ordered for</span>
+        <span className="lens-label-long">Skills and projects for</span>
+        <span className="lens-label-short">For</span>
       </span>
       <div className="lens-options">
         {lensOrder.map((id) => (

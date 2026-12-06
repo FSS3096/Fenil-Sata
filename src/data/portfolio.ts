@@ -175,38 +175,38 @@ export const skills = [
   { label: "SQL", group: "Tech", strength: 0.8 },
   { label: "Node.js", group: "Tech", strength: 0.78 },
   { label: "Express.js", group: "Tech", strength: 0.75 },
-  { label: "Next.js", group: "Tech", strength: 0.84, galaxy: false },
-  { label: "PostgreSQL", group: "Tech", strength: 0.8, galaxy: false },
-  { label: "Prisma", group: "Tech", strength: 0.78, galaxy: false },
+  { label: "Next.js", group: "Tech", strength: 0.84 },
+  { label: "PostgreSQL", group: "Tech", strength: 0.8 },
+  { label: "Prisma", group: "Tech", strength: 0.78 },
   { label: "Supabase", group: "Tech", strength: 0.78 },
   { label: "Tailwind CSS", group: "Tech", strength: 0.88 },
 
   // Added from the resume variants
-  { label: "MVP Scoping", group: "Product", strength: 0.88, galaxy: false },
-  { label: "Prioritization", group: "Product", strength: 0.88, galaxy: false },
+  { label: "MVP Scoping", group: "Product", strength: 0.88 },
+  { label: "Prioritization", group: "Product", strength: 0.88 },
   { label: "Product Teardowns", group: "Product", strength: 0.92 },
-  { label: "Competitive Analysis", group: "Product", strength: 0.86, galaxy: false },
-  { label: "Pricing Analysis", group: "Product", strength: 0.82, galaxy: false },
+  { label: "Competitive Analysis", group: "Product", strength: 0.86 },
+  { label: "Pricing Analysis", group: "Product", strength: 0.82 },
 
   // AI & Automation
-  { label: "AI & ML", group: "AI & Automation", strength: 0.84, galaxy: false },
+  { label: "AI & ML", group: "AI & Automation", strength: 0.84 },
   { label: "Workflow Automation", group: "AI & Automation", strength: 0.88 },
   { label: "n8n", group: "AI & Automation", strength: 0.88 },
-  { label: "Gemini", group: "AI & Automation", strength: 0.8, galaxy: false },
-  { label: "Firecrawl", group: "AI & Automation", strength: 0.76, galaxy: false },
+  { label: "Gemini", group: "AI & Automation", strength: 0.8 },
+  { label: "Firecrawl", group: "AI & Automation", strength: 0.76 },
 
   // Growth
-  { label: "Lifecycle Messaging", group: "Growth", strength: 0.86, galaxy: false },
-  { label: "Content Marketing", group: "Growth", strength: 0.84, galaxy: false },
-  { label: "WhatsApp & Email", group: "Growth", strength: 0.84, galaxy: false },
+  { label: "Lifecycle Messaging", group: "Growth", strength: 0.86 },
+  { label: "Content Marketing", group: "Growth", strength: 0.84 },
+  { label: "WhatsApp & Email", group: "Growth", strength: 0.84 },
 
   // Soft Skills
   { label: "Stakeholder Communication", group: "Soft Skills", strength: 0.92 },
   { label: "Cross-functional Collaboration", group: "Soft Skills", strength: 0.9 },
   { label: "Strategic Thinking", group: "Soft Skills", strength: 0.92 },
   { label: "Agile / Scrum", group: "Soft Skills", strength: 0.85 },
-  { label: "Program Management", group: "Soft Skills", strength: 0.9, galaxy: false },
-  { label: "Cross-functional Execution", group: "Soft Skills", strength: 0.9, galaxy: false }
+  { label: "Program Management", group: "Soft Skills", strength: 0.9 },
+  { label: "Cross-functional Execution", group: "Soft Skills", strength: 0.9 }
 ];
 
 export const projects = [

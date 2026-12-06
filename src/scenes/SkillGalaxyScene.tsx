@@ -2,9 +2,10 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Html, Preload, Text } from "@react-three/drei";
 import { useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { skills } from "../data/portfolio";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { useInView } from "../hooks/useInView";
+
+export type GalaxySkill = { label: string; group: string; strength: number };
 
 type SkillPoint = {
   label: string;
@@ -67,13 +68,10 @@ function GalaxyNode({ skill, index }: { skill: SkillPoint; index: number }) {
   );
 }
 
-function Galaxy({ reduced }: { reduced: boolean }) {
+function Galaxy({ reduced, skills }: { reduced: boolean; skills: GalaxySkill[] }) {
   const group = useRef<THREE.Group>(null);
   const points = useMemo<SkillPoint[]>(() => {
-    // the chip list shows every skill; the galaxy keeps to a set that stays readable
-    return skills
-      .filter((skill) => skill.galaxy !== false)
-      .map((skill, index) => {
+    return skills.map((skill, index) => {
       const angle = index * 2.399963;
       const radius = 1.15 + (index % 5) * 0.24;
       const y = ((index % 7) - 3) * 0.24;
@@ -87,7 +85,7 @@ function Galaxy({ reduced }: { reduced: boolean }) {
         ] as [number, number, number]
       };
     });
-  }, []);
+  }, [skills]);
 
   useFrame(({ clock, pointer }) => {
     if (!group.current || reduced) {
@@ -117,7 +115,7 @@ function Galaxy({ reduced }: { reduced: boolean }) {
   );
 }
 
-export function SkillGalaxyScene() {
+export function SkillGalaxyScene({ skills }: { skills: GalaxySkill[] }) {
   const reduced = usePrefersReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, "150px");
@@ -131,7 +129,7 @@ export function SkillGalaxyScene() {
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
         <ambientLight intensity={0.45} />
-        <Galaxy reduced={reduced} />
+        <Galaxy reduced={reduced} skills={skills} />
         <Html position={[0, -1.85, 0]} center className="galaxy-hud">
           Product x AI x Strategy
         </Html>
