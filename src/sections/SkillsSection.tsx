@@ -2,8 +2,10 @@ import { lazy, Suspense } from "react";
 import { GlassPanel } from "../components/GlassPanel";
 import { SectionHeader } from "../components/SectionHeader";
 import { skills } from "../data/portfolio";
+import { useLens } from "../lens/lensContext";
+import { orderBy } from "../lens/lenses";
 
-const groups = Array.from(new Set(skills.map((skill) => skill.group)));
+const allGroups = Array.from(new Set(skills.map((skill) => skill.group)));
 const SkillGalaxyScene = lazy(() =>
   import("../scenes/SkillGalaxyScene").then((module) => ({
     default: module.SkillGalaxyScene
@@ -11,6 +13,9 @@ const SkillGalaxyScene = lazy(() =>
 );
 
 export function SkillsSection() {
+  const { lens } = useLens();
+  const groups = orderBy(allGroups, lens.skillGroupOrder, (group) => group);
+
   return (
     <section className="section skills-section" id="skills">
       <SectionHeader

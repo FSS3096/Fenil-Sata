@@ -2,8 +2,13 @@ import { GlassPanel } from "../components/GlassPanel";
 import { MagneticButton } from "../components/MagneticButton";
 import { SectionHeader } from "../components/SectionHeader";
 import { projects } from "../data/portfolio";
+import { useLens } from "../lens/lensContext";
+import { orderBy } from "../lens/lenses";
 
 export function ProjectsSection() {
+  const { lens } = useLens();
+  const ordered = orderBy(projects, lens.projectOrder, (project) => project.id);
+
   return (
     <section className="section projects-section" id="work">
       <SectionHeader
@@ -14,10 +19,10 @@ export function ProjectsSection() {
       />
 
       <div className="project-stack" data-stack>
-        {projects.map((project, index) => (
+        {ordered.map((project, index) => (
           <div
             className="project-stick"
-            key={project.title}
+            key={project.id}
             style={{ "--i": index } as React.CSSProperties}
           >
             <GlassPanel
