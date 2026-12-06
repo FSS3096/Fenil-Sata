@@ -70,7 +70,10 @@ function GalaxyNode({ skill, index }: { skill: SkillPoint; index: number }) {
 function Galaxy({ reduced }: { reduced: boolean }) {
   const group = useRef<THREE.Group>(null);
   const points = useMemo<SkillPoint[]>(() => {
-    return skills.map((skill, index) => {
+    // the chip list shows every skill; the galaxy keeps to a set that stays readable
+    return skills
+      .filter((skill) => skill.galaxy !== false)
+      .map((skill, index) => {
       const angle = index * 2.399963;
       const radius = 1.15 + (index % 5) * 0.24;
       const y = ((index % 7) - 3) * 0.24;

@@ -7,7 +7,10 @@ export function LensSwitch() {
 
   return (
     <div className="lens-switch" role="group" aria-label="Order this portfolio for a role">
-      <span className="lens-label">Same work, ordered for</span>
+      <span className="lens-label">
+        <span className="lens-label-long">Same work, ordered for</span>
+        <span className="lens-label-short">Ordered for</span>
+      </span>
       <div className="lens-options">
         {lensOrder.map((id) => (
           <button

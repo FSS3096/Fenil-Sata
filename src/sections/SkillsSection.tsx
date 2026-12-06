@@ -41,7 +41,7 @@ export function SkillsSection() {
           ))}
         </GlassPanel>
 
-        <div>
+        <div className="skills-visual">
           <Suspense fallback={<div className="skill-galaxy skill-galaxy-fallback" />}>
             <SkillGalaxyScene />
           </Suspense>
