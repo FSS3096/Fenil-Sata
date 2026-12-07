@@ -150,7 +150,7 @@ export const lenses: Record<LensId, Lens> = {
     ],
     metrics: [
       { value: "19", label: "ratios in five families, recomputed in the browser from raw statements" },
-      { value: "0", label: "mismatches against the Excel model on 190 company-year values" },
+      { value: "190", label: "company-year values checked against the Excel model, with 0 mismatches" },
       { value: "2nd", label: "Place, The Desk at BITS Pilani, a live valuation game" },
       { value: "Top 5", label: "of 300 teams, Investopedia at IIT Roorkee" }
     ]
