@@ -6,6 +6,7 @@ import minimalistImg from "../assets/projects/minimalist-breakdown.webp";
 import productGuysImg from "../assets/projects/product-guys.webp";
 import placeproofImg from "../assets/projects/placeproof.webp";
 import outreachImg from "../assets/projects/creator-outreach.webp";
+import gcplMaricoImg from "../assets/projects/gcpl-marico.webp";
 
 export type ImageSet = {
   avif?: string;
@@ -195,6 +196,16 @@ export const skills = [
   { label: "Gemini", group: "AI & Automation", strength: 0.8 },
   { label: "Firecrawl", group: "AI & Automation", strength: 0.76 },
 
+  // Finance
+  { label: "Ratio Analysis", group: "Finance", strength: 0.88 },
+  { label: "Financial Statement Analysis", group: "Finance", strength: 0.84 },
+  { label: "DuPont / ROE Decomposition", group: "Finance", strength: 0.82 },
+  { label: "Valuation Multiples", group: "Finance", strength: 0.8 },
+  { label: "Unit Economics", group: "Finance", strength: 0.84 },
+  { label: "LTV:CAC", group: "Finance", strength: 0.82 },
+  { label: "Market Research", group: "Finance", strength: 0.86 },
+  { label: "Excel", group: "Tools", strength: 0.84 },
+
   // Growth
   { label: "Lifecycle Messaging", group: "Growth", strength: 0.86 },
   { label: "Content Marketing", group: "Growth", strength: 0.84 },
@@ -280,6 +291,20 @@ export const projects = [
     liveUrl: links.creatorOutreach,
     repoUrl: "",
     image: outreachImg
+  },
+  {
+    id: "gcpl-marico",
+    title: "GCPL vs Marico",
+    eyebrow: "Financial ratio analysis + live dashboard",
+    year: "Dec 2026",
+    description:
+      "An end-sem finance group project comparing Godrej Consumer and Marico on 19 ratios in five families, FY22 to FY26. I wrote the verdict and then built the dashboard: edit any statement figure and every ratio, chart and the ROE breakdown recalculates in the browser, with a live NSE price feed for P/E, price to sales and market cap.",
+    impact: "Marico earns 40.3% ROE to GCPL's 14.7% at a similar ~53x P/E; GCPL has the safer balance sheet. The ratio engine matches the Excel model on 190 company-year values, 0 mismatches.",
+    tags: ["Ratio Analysis", "DuPont", "Valuation", "JavaScript", "Python"],
+    actionLabel: "",
+    liveUrl: "",
+    repoUrl: "",
+    image: gcplMaricoImg
   },
 ];
 
