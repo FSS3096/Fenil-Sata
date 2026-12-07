@@ -2,7 +2,7 @@
  * Role lenses. The facts never change between lenses; only the order, the emphasis and the
  * resume that matches. Every line below comes from the matching resume variant.
  */
-export type LensId = "product" | "ai" | "growth" | "founders";
+export type LensId = "product" | "ai" | "growth" | "founders" | "finance";
 
 export type LensMetric = { value: string; label: string };
 
@@ -105,7 +105,7 @@ export const lenses: Record<LensId, Lens> = {
     role: "Founder's office | Operator | NST '29",
     lede: "Chief of Staff of a 50+ member E-Cell. Owned Semester Zero end to end for 600+ incoming learners and built a three-portal SaaS.",
     resume: "/resumes/Fenil_Sata_Founders_Office_Resume.pdf",
-    projects: ["placeproof", "product-guys", "startup-info", "creator-outreach", "minimalist"],
+    projects: ["placeproof", "gcpl-marico", "product-guys", "startup-info", "creator-outreach", "minimalist"],
     skills: [
       {
         group: "Operations & Strategy",
@@ -121,10 +121,43 @@ export const lenses: Record<LensId, Lens> = {
       { value: "20+", label: "competitions coordinated, judges and sponsors included" },
       { value: "10+", label: "startup ideas guided and mentored" }
     ]
+  },
+  finance: {
+    id: "finance",
+    label: "Finance",
+    role: "Finance & analysis | Builder | NST '29",
+    lede: "Minor in Finance. Compared GCPL and Marico across 19 ratios over five years, then built the dashboard that recomputes them live from the statements.",
+    resume: "/resumes/Fenil_Sata_Finance_Resume.pdf",
+    projects: ["gcpl-marico", "minimalist", "placeproof", "startup-info"],
+    skills: [
+      {
+        group: "Finance & Analysis",
+        items: [
+          "Ratio Analysis",
+          "Financial Statement Analysis",
+          "DuPont / ROE Decomposition",
+          "Valuation Multiples",
+          "Unit Economics",
+          "LTV:CAC",
+          "Competitive Analysis",
+          "Pricing Analysis",
+          "Market Research"
+        ]
+      },
+      { group: "Strategy", items: ["KPI Tracking", "OKRs", "GTM", "Prioritization", "Stakeholder Management"] },
+      { group: "Tools", items: ["Excel", "SQL", "Google Analytics", "Notion", "Figma", "Git / GitHub", "Vercel"] },
+      { group: "Tech", items: ["Python", "JavaScript", "TypeScript", "Next.js", "PostgreSQL", "Supabase"] }
+    ],
+    metrics: [
+      { value: "19", label: "ratios in five families, recomputed in the browser from raw statements" },
+      { value: "0", label: "mismatches against the Excel model on 190 company-year values" },
+      { value: "2nd", label: "Place, The Desk at BITS Pilani, a live valuation game" },
+      { value: "Top 5", label: "of 300 teams, Investopedia at IIT Roorkee" }
+    ]
   }
 };
 
-export const lensOrder: LensId[] = ["product", "ai", "growth", "founders"];
+export const lensOrder: LensId[] = ["product", "ai", "growth", "founders", "finance"];
 
 const aliases: Record<string, LensId> = {
   product: "product",
@@ -136,7 +169,10 @@ const aliases: Record<string, LensId> = {
   founders: "founders",
   founder: "founders",
   "founders-office": "founders",
-  "founders-office-resume": "founders"
+  "founders-office-resume": "founders",
+  finance: "finance",
+  fin: "finance",
+  "finance-resume": "finance"
 };
 
 /** Reads ?for=growth (or ?lens=growth). Anything unknown falls back to the default. */
