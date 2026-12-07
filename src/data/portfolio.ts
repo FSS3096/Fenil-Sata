@@ -43,6 +43,9 @@ export const links = {
   // n8n "test" form URL. It only answers while the workflow is listening in the editor;
   // swap to the production /form/ URL once the workflow is activated.
   creatorOutreach: "https://fen-hh.app.n8n.cloud/form-test/creator-pitch",
+  gcplMarico: "https://gcpl-marico-ratio-analysis.vercel.app/",
+  gcplMaricoVerdict:
+    "https://app.notion.com/p/GCPL-vs-Marico-Investment-Verdict-42f2582c07bc807fb2c2ca7375af4048?source=copy_link",
   minimalist:
     "https://www.notion.so/Minimalist-Company-Breakdown-33bdb2f40e6b800f84a8d213edbec498",
   ucoResearch:
@@ -301,8 +304,10 @@ export const projects = [
       "An end-sem finance group project comparing Godrej Consumer and Marico on 19 ratios in five families, FY22 to FY26. I wrote the verdict and then built the dashboard: edit any statement figure and every ratio, chart and the ROE breakdown recalculates in the browser, with a live NSE price feed for P/E, price to sales and market cap.",
     impact: "Marico earns 40.3% ROE to GCPL's 14.7% at a similar ~53x P/E; GCPL has the safer balance sheet. The ratio engine matches the Excel model on 190 company-year values, 0 mismatches.",
     tags: ["Ratio Analysis", "DuPont", "Valuation", "JavaScript", "Python"],
-    actionLabel: "",
-    liveUrl: "",
+    actionLabel: "Live dashboard",
+    liveUrl: links.gcplMarico,
+    secondaryLabel: "Read the verdict",
+    secondaryUrl: links.gcplMaricoVerdict,
     repoUrl: "",
     image: gcplMaricoImg
   },

@@ -52,6 +52,15 @@ export function ProjectsSection() {
                     {project.actionLabel}
                   </MagneticButton>
                 ) : null}
+                {project.secondaryUrl ? (
+                  <MagneticButton
+                    href={project.secondaryUrl}
+                    variant="quiet"
+                    className="project-action-button"
+                  >
+                    {project.secondaryLabel}
+                  </MagneticButton>
+                ) : null}
                 {project.repoUrl ? (
                   <MagneticButton
                     href={project.repoUrl}
