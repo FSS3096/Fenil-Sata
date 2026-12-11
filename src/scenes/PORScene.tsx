@@ -8,12 +8,15 @@ import { useInView } from "../hooks/useInView";
 import ecellLogo from "../assets/logos/ecell-logo.png";
 import arthakramLogo from "../assets/logos/arthakram-logo.png";
 
+const LOGOS = [ecellLogo, arthakramLogo];
+
+// Start fetching both logos as soon as this module loads, so switching tabs never waits on the network.
+useLoader.preload(THREE.TextureLoader, LOGOS);
+
 function FloatingLogo({ org = "ecell" }: { org?: "ecell" | "arthakram" }) {
   const mesh = useRef<THREE.Mesh>(null);
-  const texture = useLoader(
-    THREE.TextureLoader,
-    org === "arthakram" ? arthakramLogo : ecellLogo
-  );
+  const [ecellTexture, arthakramTexture] = useLoader(THREE.TextureLoader, LOGOS);
+  const texture = org === "arthakram" ? arthakramTexture : ecellTexture;
 
   useFrame(({ clock, pointer }) => {
     if (!mesh.current) return;
