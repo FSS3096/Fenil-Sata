@@ -61,10 +61,8 @@ export function PORSection() {
         </GlassPanel>
 
         <div className="por-visual">
-          <PORScene
-            key={activeIdx === 1 ? "arthakram" : "ecell"}
-            org={activeIdx === 1 ? "arthakram" : "ecell"}
-          />
+          {/* One canvas for both orgs: switching only swaps the logo and colours, it never rebuilds WebGL. */}
+          <PORScene org={activeIdx === 1 ? "arthakram" : "ecell"} />
         </div>
       </div>
     </section>
